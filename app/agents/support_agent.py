@@ -1,5 +1,5 @@
 import random
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.models.state import AgentState
 from app.tools.email_tool import EmailTool
@@ -32,7 +32,7 @@ class SupportAgent:
             "agent": "support_agent",
             "action": f"resolved_with_severity_{severity}",
             "output": draft[:300],
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         }
         return {
             "resolution_draft": draft,

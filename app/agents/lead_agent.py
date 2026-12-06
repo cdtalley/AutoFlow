@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.models.state import AgentState
 from app.tools.crm_tool import CRMTool
@@ -45,7 +45,7 @@ class LeadAgent:
             "agent": "lead_agent",
             "action": "scored_and_drafted",
             "output": draft[:300],
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         }
         return {
             "lead_score": float(lead_result.get("score", 0.3)),

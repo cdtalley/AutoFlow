@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.models.state import AgentState
 from app.tools.knowledge_tool import KnowledgeTool
@@ -15,7 +15,7 @@ class FAQAgent:
             "agent": "faq_agent",
             "action": "answered_faq",
             "output": answer[:300],
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         }
         return {
             "resolution_draft": answer,

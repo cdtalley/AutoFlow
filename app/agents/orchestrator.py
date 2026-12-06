@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from langgraph.graph import END, StateGraph
 
@@ -37,7 +37,7 @@ def classify_intent_node(state: AgentState, ollama_client: OllamaClient) -> dict
         "agent": "orchestrator",
         "action": "classified_intent",
         "output": str(result),
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
     }
     return {
         "intent": result.get("category", "general_inquiry"),

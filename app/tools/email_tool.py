@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.utils.ollama_client import OllamaClient
 
@@ -35,5 +35,5 @@ class EmailTool:
             "to": to_email,
             "subject": subject,
             "simulated": True,
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         }

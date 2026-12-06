@@ -1,5 +1,5 @@
 import asyncio
-from datetime import datetime
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,7 +19,7 @@ async def status(run_id: str, db: AsyncSession = Depends(get_db)):
     state = redis_memory.get_run_state(run_id)
 
     if state is not None:
-        now = datetime.utcnow().isoformat()
+        now = datetime.now(UTC).replace(tzinfo=None).isoformat()
         return RunStatus(
             run_id=run_id,
             model_name=state.get("model_name", ""),
@@ -88,6 +88,6 @@ async def ws_run(websocket: WebSocket, run_id: str, token: str | None = Query(No
     try:
         while True:
             await asyncio.sleep(settings.WEBSOCKET_HEARTBEAT_SECONDS)
-            await websocket.send_json({"type": "heartbeat", "timestamp": datetime.utcnow().isoformat()})
+            await websocket.send_json({"type": "heartbeat", "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()})
     except WebSocketDisconnect:
         manager.disconnect(run_id, websocket)

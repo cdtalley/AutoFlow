@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.models.state import AgentState
 from app.utils.ollama_client import OllamaClient
@@ -31,7 +31,7 @@ class HandoffAgent:
             "agent": "handoff_agent",
             "action": "prepared_handoff_summary",
             "output": handoff_summary[:300],
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         }
         return {
             "final_response": (

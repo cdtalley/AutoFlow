@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 import hashlib
 import json
 from uuid import uuid4
@@ -76,7 +76,7 @@ async def webhook(
         run_id = str(uuid4())
 
     raw_input = f"{body.subject}\n\n{body.body}"
-    now_iso = datetime.utcnow().isoformat() + "Z"
+    now_iso = datetime.now(UTC).replace(tzinfo=None).isoformat() + "Z"
     initial_state = {
         "run_id": run_id,
         "model_name": settings.LLM_MODEL,
