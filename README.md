@@ -1,5 +1,28 @@
 # AutoFlow
 
+## In plain language
+
+This is a multi-agent sketch for inbound questions: classify the intent, hand the turn to a specialist, and keep a JSON record of the run. The unit tests check that record and the webhook signature. They do not measure a production deflection rate.
+
+Who it is for: reviewers of Drake Talley's orchestration layout.
+
+How it works:
+
+1. A message arrives.
+2. Routing picks a specialist.
+3. State is stored as JSON so it can be replayed.
+
+Quickstart for the tests:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest langchain-core
+pytest tests/test_state_json.py -q
+```
+
+Limits: a full run needs the services named in the architecture section below. The tests do not start those services.
+
+
 **Multi-agent inquiry automation** for inbound business traffic: classify intent, route to specialist behavior (FAQ, sales, support), draft or escalate with an auditable trail. Inference is **local-first** via [Ollama](https://ollama.com) (default model `llama3`); there is no dependency on hosted LLM APIs for core processing.
 
 This repository is structured as a **reference implementation** suitable for security review, architecture discussions, and extension into production: typed HTTP surface, explicit orchestration graph, split persistence (hot vs durable), operator UI, and documented operational gaps. For an MLOps-focused capability map and demo walkthrough, see [docs/MLOPS_PORTFOLIO.md](docs/MLOPS_PORTFOLIO.md).
