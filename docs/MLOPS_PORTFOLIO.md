@@ -8,8 +8,9 @@ AutoFlow is a **reference LLM application platform**: orchestration, serving, pe
 |----------|----------|
 | [README.md](../README.md) | Full architecture, API, configuration, deployment |
 | [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) | Pre-production operator checklist |
-| Catalog thumbnail | `docs/images/mlops-thumbnail.png` — see [Screenshot assets](#screenshot-assets) |
-| Dashboard screenshot | [images/dashboard.png](images/dashboard.png) — `cd frontend && npm run screenshot:upwork` |
+| Catalog thumbnail (Upwork) | [images/upwork-thumbnail.png](images/upwork-thumbnail.png) — `cd frontend && npm run screenshot:thumb` |
+| Catalog thumbnail (MLOps) | Generate with `cd frontend && npm run screenshot:mlops` → `docs/images/mlops-thumbnail.png` (not checked in; see [Screenshot assets](#screenshot-assets)) |
+| Dashboard screenshot | [images/upwork-dashboard.png](images/upwork-dashboard.png) — `cd frontend && npm run screenshot:upwork` |
 
 ---
 
@@ -132,12 +133,13 @@ python scripts/seed_portfolio_screenshot.py   # optional: seed history for the U
 
 ## Screenshot assets
 
-| File | Size | Generation |
-|------|------|------------|
-| `docs/images/mlops-thumbnail.png` | 1000×750 | `cd frontend && npm run dev` then `npm run screenshot:mlops` |
-| `docs/images/dashboard.png` | full UI | `cd frontend && npm run screenshot:upwork` (requires API and webhook) |
+| File | Size | In repo? | Generation |
+|------|------|----------|------------|
+| `docs/images/upwork-thumbnail.png` | 1000×750 | yes | `cd frontend && npm run screenshot:thumb` |
+| `docs/images/upwork-dashboard.png` | full UI | yes | `cd frontend && npm run screenshot:upwork` (requires API and webhook) |
+| `docs/images/mlops-thumbnail.png` | 1000×750 | no — generate locally | `cd frontend && npm run dev` then `npm run screenshot:mlops` |
 
-Preview MLOps tile: `http://localhost:3000/portfolio/mlops`
+Preview MLOps tile: `http://localhost:3000/portfolio/mlops` · Upwork tile: `http://localhost:3000/portfolio/upwork`
 
 ---
 
