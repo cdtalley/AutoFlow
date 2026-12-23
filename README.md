@@ -1,6 +1,6 @@
 # AutoFlow
 
-AutoFlow handles inbound business inquiries end to end: a message arrives, an orchestrator classifies intent, and the run is routed to a FAQ, lead, or support specialist that drafts a reply or escalates with a reason. Every step is recorded so operators can replay what happened. That solves the usual gap between a raw contact form and a reliable, inspectable automation path—without sending customer text to a hosted LLM API by default.
+AutoFlow handles inbound business inquiries end to end: a message arrives, an orchestrator classifies intent, and the run is routed to a FAQ, lead, or support specialist that drafts a reply or escalates with a reason. Every step is recorded so operators can replay what happened. That solves the usual gap between a raw contact form and a reliable, inspectable automation path, without sending customer text to a hosted LLM API by default.
 
 **Multi-agent inquiry automation** on LangGraph/LangChain: typed `AgentState`, conditional routing to specialist nodes, synthesis or human handoff, and append-only audit steps. Inference is **local-first** via [Ollama](https://ollama.com) (default model `llama3`). Durable run history lives in **PostgreSQL**; hot snapshots and step streams in **Redis**; operators use a **Next.js** control center for health, submit, live runs, and history.
 
