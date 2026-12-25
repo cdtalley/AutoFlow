@@ -1,6 +1,6 @@
 /**
  * 1) Writes **docs/images/upwork-thumbnail.png** — ONLY the `/portfolio/upwork` DocuMind-style canvas (1000×750).
- * 2) Writes **docs/images/dashboard.png** — full operator UI when API + graph run exist.
+ * 2) Writes **docs/images/upwork-dashboard.png** — full operator UI when API + graph run exist.
  *
  * Thumbnail capture runs **first** and asserts the URL so you never save a stray Live-tab shot as the thumb.
  *
@@ -18,7 +18,7 @@ const API_BASE = process.env.PLAYWRIGHT_API_BASE || "http://127.0.0.1:8000";
 const UI_BASE = (process.env.PLAYWRIGHT_UI_BASE || "http://localhost:3000").replace(/\/$/, "");
 const OUT =
   process.env.PLAYWRIGHT_SCREENSHOT_OUT ||
-  path.join(__dirname, "..", "..", "docs", "images", "dashboard.png");
+  path.join(__dirname, "..", "..", "docs", "images", "upwork-dashboard.png");
 const THUMB_W = 1000;
 const THUMB_H = 750;
 const WEBHOOK_KEY =

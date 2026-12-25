@@ -4,7 +4,11 @@ MLOps catalog thumbnail (1000×750) is written here by:
   npm run dev
   npm run screenshot:mlops
 
-Output: mlops-thumbnail.png (this folder)
+Output: mlops-thumbnail.png (this folder) — not committed by default.
+
+Committed screenshot assets in this directory:
+  upwork-thumbnail.png
+  upwork-dashboard.png
 
 Preview in browser:
   http://localhost:3000/portfolio/mlops
